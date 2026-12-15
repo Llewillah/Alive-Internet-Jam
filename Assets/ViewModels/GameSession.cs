@@ -1,35 +1,63 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine.InputSystem.DualShock.LowLevel;
+using System;
 
 public class GameSession : MonoBehaviour
 {
+    private GameObject _playerObj;
     public float moveSpeed = 1f;
     public List<GameObject> playerObjs;
-    GameObject playerObj;
     public Player currentPlayer { get; set; }
     public Location currentLocation { get; set; }
+    public IInteractable currentInteract { get; set; }
     private void Start()
     {
         currentPlayer = new Player(10);
         ChangeLocation(Vector2Int.zero);
+        InputHandler.OnInteract += DoInteraction;
     }
 
     private void Update()
     {
         MovePlayer();
+        CheckInteractables();
     }
 
     private void MovePlayer() 
     {
         Vector2 nextMove = InputHandler.moveDir;
         nextMove.y = 0;
-        playerObj.transform.position = (Vector2)playerObj.transform.position + nextMove.normalized * moveSpeed * Time.deltaTime;
+        _playerObj.transform.position = (Vector2)_playerObj.transform.position + nextMove.normalized * moveSpeed * Time.deltaTime;
+    }
+
+    private void CheckInteractables() 
+    {
+        RaycastHit2D lHit = Physics2D.Raycast(_playerObj.transform.position, Vector2.left, 1);
+        RaycastHit2D rHit = Physics2D.Raycast(_playerObj.transform.position, Vector2.right, 1);
+
+        if (lHit && rHit) 
+        {
+            if (lHit.distance < rHit.distance)
+            {
+                currentInteract = lHit.collider.gameObject.GetComponent<MonoBehaviour>() as IInteractable;
+            }
+            else 
+            {
+                currentInteract = rHit.collider.gameObject.GetComponent<MonoBehaviour>() as IInteractable;
+            }
+        }
+    }
+
+    private void DoInteraction(object sender, EventArgs eventArgs) 
+    {
+        currentInteract?.Interact();
     }
 
     public void ChangeLocation(Vector2Int newPos) 
     {
         currentLocation = LocationFactory.GetLocation(newPos);
-        playerObj = playerObjs[currentLocation.id];
+        _playerObj = playerObjs[currentLocation.id];
     }
 }

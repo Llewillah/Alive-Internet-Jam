@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 public class Location
 {
-    public int id;
+    public int id { get; }
     public string name { get; }
     public Vector2Int pos { get; }
 
