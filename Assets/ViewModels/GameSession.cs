@@ -7,6 +7,7 @@ using System;
 public class GameSession : MonoBehaviour
 {
     private GameObject _playerObj;
+    public GameObject cam;
     public float moveSpeed = 1f;
     public List<GameObject> playerObjs;
     public Player currentPlayer { get; set; }
@@ -37,16 +38,28 @@ public class GameSession : MonoBehaviour
         RaycastHit2D lHit = Physics2D.Raycast(_playerObj.transform.position, Vector2.left, 1);
         RaycastHit2D rHit = Physics2D.Raycast(_playerObj.transform.position, Vector2.right, 1);
 
-        if (lHit && rHit) 
+        if (lHit && rHit)
         {
             if (lHit.distance < rHit.distance)
             {
                 currentInteract = lHit.collider.gameObject.GetComponent<MonoBehaviour>() as IInteractable;
             }
-            else 
+            else
             {
                 currentInteract = rHit.collider.gameObject.GetComponent<MonoBehaviour>() as IInteractable;
             }
+        }
+        else if (lHit)
+        {
+            currentInteract = lHit.collider.gameObject.GetComponent<MonoBehaviour>() as IInteractable;
+        }
+        else if (rHit)
+        {
+            currentInteract = rHit.collider.gameObject.GetComponent<MonoBehaviour>() as IInteractable;
+        }
+        else 
+        {
+            currentInteract = null;
         }
     }
 
@@ -59,5 +72,6 @@ public class GameSession : MonoBehaviour
     {
         currentLocation = LocationFactory.GetLocation(newPos);
         _playerObj = playerObjs[currentLocation.id];
+        cam.transform.position = new Vector3(_playerObj.transform.position.x, _playerObj.transform.position.y, cam.transform.position.z);
     }
 }
