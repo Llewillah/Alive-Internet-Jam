@@ -10,6 +10,7 @@ public class GameSession : MonoBehaviour
     public GameObject cam;
     public float moveSpeed = 1f;
     public List<GameObject> playerObjs;
+    public List<TeleportLocation> camLocations;
     public Player currentPlayer { get; set; }
     public Location currentLocation { get; set; }
     public IInteractable currentInteract { get; set; }
@@ -81,6 +82,10 @@ public class GameSession : MonoBehaviour
     {
         currentLocation = LocationFactory.GetLocation(newPos);
         _playerObj = playerObjs[currentLocation.id];
-        cam.transform.position = new Vector3(_playerObj.transform.position.x, currentLocation.yPos, cam.transform.position.z);
+
+        if (!currentLocation.moveableCam)
+        {
+            cam.transform.position = new Vector3(camLocations.FirstOrDefault(l => l.id == currentLocation.id).transform.position.x, currentLocation.yPos, cam.transform.position.z);
+        }
     }
 }
