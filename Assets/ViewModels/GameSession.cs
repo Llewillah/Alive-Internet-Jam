@@ -24,6 +24,7 @@ public class GameSession : MonoBehaviour
     {
         MovePlayer();
         CheckInteractables();
+        MoveCamera();
     }
 
     private void MovePlayer() 
@@ -31,6 +32,14 @@ public class GameSession : MonoBehaviour
         Vector2 nextMove = InputHandler.moveDir;
         nextMove.y = 0;
         _playerObj.transform.position = (Vector2)_playerObj.transform.position + nextMove.normalized * moveSpeed * Time.deltaTime;
+    }
+
+    private void MoveCamera() 
+    {
+        if (currentLocation.moveableCam)
+        {
+            cam.transform.position = new Vector3(_playerObj.transform.position.x, currentLocation.yPos, cam.transform.position.z);
+        }
     }
 
     private void CheckInteractables() 
@@ -72,6 +81,6 @@ public class GameSession : MonoBehaviour
     {
         currentLocation = LocationFactory.GetLocation(newPos);
         _playerObj = playerObjs[currentLocation.id];
-        cam.transform.position = new Vector3(_playerObj.transform.position.x, _playerObj.transform.position.y, cam.transform.position.z);
+        cam.transform.position = new Vector3(_playerObj.transform.position.x, currentLocation.yPos, cam.transform.position.z);
     }
 }
