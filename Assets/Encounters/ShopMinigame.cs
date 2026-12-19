@@ -1,13 +1,15 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class ShopMinigame : MonoBehaviour
 {
+    public List<ShopItem> shopItems;
+    public CustomerObject customerObj;
     public Customer currentCustomer { get; set; }
-    public int itemsScanned, totalItems;
-
+    public int itemsScanned;
     private void Update()
     {
-        if (itemsScanned > totalItems) 
+        if (itemsScanned >= currentCustomer.totalItems) 
         {
             NextCustomer();
         }
@@ -16,5 +18,6 @@ public class ShopMinigame : MonoBehaviour
     private void NextCustomer() 
     {
         itemsScanned = 0;
+        customerObj.ResetCustomer(currentCustomer.imagePath);
     }
 }
