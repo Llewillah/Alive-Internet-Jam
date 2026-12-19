@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine.InputSystem.DualShock.LowLevel;
 using System;
+using Unity.VisualScripting;
 
 public class GameSession : MonoBehaviour
 {
@@ -14,6 +15,24 @@ public class GameSession : MonoBehaviour
     public Player currentPlayer { get; set; }
     public Location currentLocation { get; set; }
     public IInteractable currentInteract { get; set; }
+    public IEncounter currentEncounter 
+    { 
+        get { return currentEncounter; }
+        set 
+        {
+            if (currentEncounter != null) 
+            {
+                currentEncounter.onEncounterEnd -= EndEncounter;
+            }
+            
+            currentEncounter = value;
+
+            if (currentEncounter != null) 
+            {
+                currentEncounter.onEncounterEnd += EndEncounter;
+            }
+        }
+    }
     private void Start()
     {
         currentPlayer = new Player(10);
@@ -77,6 +96,7 @@ public class GameSession : MonoBehaviour
     {
         currentInteract?.Interact();
     }
+    private void EndEncounter(object sender, EventArgs eventArgs) { }
 
     public void ChangeLocation(Vector2Int newPos) 
     {
