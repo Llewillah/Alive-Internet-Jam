@@ -6,7 +6,10 @@ public static class CustomerFactory
 {
     private static List<Customer> _customers { get; } = new List<Customer>();
 
-    static CustomerFactory() { }
+    static CustomerFactory() 
+    {
+        _customers.Add(new Customer(0, "test1", "", 5, 1, 1));
+    }
 
     public static Customer GetCustomer(int id) 
     {
