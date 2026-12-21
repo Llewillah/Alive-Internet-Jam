@@ -8,7 +8,7 @@ public static class CustomerFactory
 
     static CustomerFactory() 
     {
-        _customers.Add(new Customer(0, "test1", "", 5, 1, 1));
+        _customers.Add(new Customer(0, "test1", 5, 1, 1));
     }
 
     public static Customer GetCustomer(int id) 

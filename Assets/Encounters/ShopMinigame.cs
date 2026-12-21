@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System;
 
 public class ShopMinigame : MonoBehaviour
 {
@@ -10,31 +11,49 @@ public class ShopMinigame : MonoBehaviour
 
     private void Start()
     {
-        NextCustomer();
+        StartMinigame();
     }
     private void Update()
     {
         if (itemsScanned >= currentCustomer.totalItems)
         {
-            NextCustomer();
+            EndCustomer();   
         }
     }
 
-    private void NextCustomer()
+    public void StartMinigame() 
     {
-        Debug.Log("reset");
-        foreach (ShopItem item in shopItems) 
+        customerObj.OnCustomerArrive += PlaceObjects;
+        customerObj.OnCustomerLeave += NextCustomer;
+
+        NextCustomer(this, EventArgs.Empty);
+    }
+
+    public void EndMiniGame() 
+    {
+        customerObj.OnCustomerArrive -= PlaceObjects;
+        customerObj.OnCustomerLeave -= NextCustomer;
+    }
+
+    private void EndCustomer() 
+    {
+        foreach (ShopItem item in shopItems)
         {
             item.ResetItem();
         }
 
         itemsScanned = 0;
-        currentCustomer = CustomerFactory.GetCustomer(0);
-        customerObj.ResetCustomer(currentCustomer.imagePath);
-        PlaceObjects();
+
+        customerObj.EndCustomer();
     }
 
-    private void PlaceObjects()
+    private void NextCustomer(object sender, EventArgs e)
+    {
+        currentCustomer = CustomerFactory.GetCustomer(0);
+        customerObj.ResetCustomer(currentCustomer.id);
+    }
+
+    private void PlaceObjects(object sender, EventArgs e)
     {
         for (int i = 0; i < currentCustomer.totalItems; i++) 
         {
