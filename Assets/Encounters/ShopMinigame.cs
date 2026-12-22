@@ -48,6 +48,11 @@ public class ShopMinigame : MonoBehaviour
             item.ResetItem();
         }
 
+        foreach (string s in currentCustomer.GetDialogue(1))
+        {
+            DialogueManager.instance.AddDialogue(s);
+        }
+
         itemsScanned = 0;
         currentTotal = 0;
 
@@ -62,6 +67,11 @@ public class ShopMinigame : MonoBehaviour
 
     private void PlaceObjects(object sender, EventArgs e)
     {
+        foreach (string s in currentCustomer.GetDialogue(0))
+        {
+            DialogueManager.instance.AddDialogue(s);
+        }
+
         for (int i = 0; i < currentCustomer.totalItems; i++) 
         {
             shopItems[i].PlaceItem();

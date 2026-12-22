@@ -1,27 +1,33 @@
 using UnityEngine;
 using TMPro;
 using System.Collections;
+using System.Collections.Generic;
 
 public class DialogueManager : MonoBehaviour
 {
     public static DialogueManager instance;
     public RectTransform textPos, startTextPos, finalTextPos;
     public TMP_Text textBox;
-    public float textTimer;
+    public float textTimer, boxMoveSpeed;
     float dist;
     string textToDisplay;
-    bool displayingDialogue = false;
+    bool displayingText = false;
+    Queue<string> textQueue = new Queue<string>();
     private void Start()
     {
         instance = this;
-        WriteText("Hello does this work?");
     }
 
-    public void WriteText(string text) 
+    public void AddDialogue(string dialogue)
     {
         StopCoroutine(EndDialogue());
-        textToDisplay = text;
-        StartCoroutine(BeginDialogue());
+        textQueue.Enqueue(dialogue);
+
+        if (!displayingText)
+        {
+            displayingText = true;
+            StartCoroutine(BeginDialogue());
+        }
     }
 
     IEnumerator BeginDialogue() 
@@ -35,24 +41,30 @@ public class DialogueManager : MonoBehaviour
         }
 
         StartCoroutine(DisplayText());
-
     }
 
     IEnumerator DisplayText() 
     {
-        for (int i = 0; i < textToDisplay.Length; i++) 
+        while (textQueue.Count > 0)
         {
-            textBox.text += textToDisplay[i];
-            yield return new WaitForSeconds(textTimer);
-        }
+            textToDisplay = textQueue.Dequeue();
+            textBox.text = "";
 
-        yield return new WaitForSeconds(5);
+            for (int i = 0; i < textToDisplay.Length; i++)
+            {
+                textBox.text += textToDisplay[i];
+                yield return new WaitForSeconds(textTimer);
+            }
+
+            yield return new WaitForSeconds(3);
+        }
 
         StartCoroutine(EndDialogue());
     }
 
     IEnumerator EndDialogue() 
     {
+        displayingText = false;
         dist = 0;
         while (dist < 1)
         {
