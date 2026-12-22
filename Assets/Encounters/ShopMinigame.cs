@@ -8,6 +8,7 @@ public class ShopMinigame : MonoBehaviour
     public CustomerObject customerObj;
     public Customer currentCustomer { get; set; }
     public int itemsScanned;
+    public float currentTotal = 0;
 
     private void Start()
     {
@@ -35,6 +36,11 @@ public class ShopMinigame : MonoBehaviour
         customerObj.OnCustomerLeave -= NextCustomer;
     }
 
+    public void ScanItem() 
+    {
+        itemsScanned++;
+    }
+
     private void EndCustomer() 
     {
         foreach (ShopItem item in shopItems)
@@ -43,6 +49,7 @@ public class ShopMinigame : MonoBehaviour
         }
 
         itemsScanned = 0;
+        currentTotal = 0;
 
         customerObj.EndCustomer();
     }

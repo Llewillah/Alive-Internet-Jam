@@ -21,7 +21,7 @@ public class Scanner : MonoBehaviour, IClickable, IDragable
                 {
                     Debug.Log("Item Scanned");
                     item.scanned = true;
-                    sMG.itemsScanned++;
+                    sMG.ScanItem();
                 }
             }
         }
