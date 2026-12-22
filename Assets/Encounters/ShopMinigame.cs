@@ -12,14 +12,9 @@ public class ShopMinigame : MonoBehaviour
 
     private void Start()
     {
-        StartMinigame();
     }
     private void Update()
     {
-        if (itemsScanned >= currentCustomer.totalItems)
-        {
-            EndCustomer();   
-        }
     }
 
     public void StartMinigame() 
@@ -41,7 +36,12 @@ public class ShopMinigame : MonoBehaviour
         itemsScanned++;
     }
 
-    private void EndCustomer() 
+    public void PrintRecipt() 
+    {
+        if (itemsScanned >= currentCustomer.totalItems) { }
+    }
+
+    public void EndCustomer() 
     {
         foreach (ShopItem item in shopItems)
         {
